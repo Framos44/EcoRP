@@ -1,0 +1,57 @@
+PostgreSQL
+
+# Entrar no banco
+sudo -u postgres psql -d ecorp
+
+# Ver todos os usuários cadastrados
+SELECT * FROM users;
+
+# Ver só emails
+SELECT email FROM users;
+
+# Deletar um usuário manualmente
+DELETE FROM users WHERE email = 'email@teste.com';
+
+# Sair do psql
+\q
+
+# Editar o banco
+nano ~/ecorp-api/server.js
+
+# Editar o tipo de usuario
+UPDATE users SET admin = 1 WHERE email = 'email@dosuario.com';
+
+PM2 — API
+
+# Ver status da API
+pm2 status
+
+# Iniciar a API
+pm2 start server.js --name ecorp-api
+
+# Reiniciar a API
+pm2 restart ecorp-api
+
+# Parar a API
+pm2 stop ecorp-api
+
+# Ver logs em tempo real (erros, console.log)
+pm2 logs ecorp-api
+
+# Ver logs das últimas linhas
+pm2 logs ecorp-api --lines 50
+
+
+Expo — App React Native
+
+# Rodar o app
+npx expo start -c --tunnel
+
+# Rodar só no Android
+npx expo start --android
+
+# Rodar só no iOS
+npx expo start --ios
+
+# Limpar cache e rodar
+npx expo start -c
