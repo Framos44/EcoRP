@@ -1,4 +1,4 @@
-const API = 'http://200.152.191.192:3000';
+const API = 'http://xxx.xxx.xxx.xxx:3000';
 
 export async function saveUser(nome, endereco, telefone, email, password) {
   try {
