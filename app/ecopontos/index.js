@@ -32,7 +32,7 @@ export default function Home() {
           <Ionicons name="leaf" size={22} color="#2e7d32" />
           <Text style={styles.headerGreeting}>Olá, {nomeUsuario}!</Text>
         </View>
-        <Pressable style={styles.avatar} onPress={() => router.push("/conta")}>
+        <Pressable style={styles.avatar} onPress={() => router.navigate("/ecopontos/conta")}>
           <Text style={styles.avatarText}>{iniciais}</Text>
         </Pressable>
       </View>
@@ -44,14 +44,15 @@ export default function Home() {
           <View style={styles.acoes}>
             <Pressable
               style={({ pressed }) => [styles.botao, pressed && styles.botaoPressed]}
-              onPress={() => router.push("/novo")}
+              onPress={() => router.push("/ecopontos/novo")}
             >
               <Ionicons name="add-circle-outline" size={24} color="#fff" />
               <Text style={styles.botaoTexto}>Cadastrar Ecoponto</Text>
             </Pressable>
             <Pressable
               style={({ pressed }) => [styles.botao, styles.botaoSecundario, pressed && styles.botaoPressed]}
-              onPress={() => router.push("/agendamentos")}
+              // Abre o formulário real de agendamento de coleta
+              onPress={() => router.navigate("/agendamento")}
             >
               <Ionicons name="calendar-outline" size={24} color="#111" />
               <Text style={[styles.botaoTexto, styles.botaoTextoSecundario]}>Fazer Agendamento</Text>

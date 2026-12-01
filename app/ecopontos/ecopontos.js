@@ -49,7 +49,7 @@ export default function Ecopontos() {
         </View>
         <Pressable
           style={({ pressed }) => [styles.fab, pressed && styles.fabPressed]}
-          onPress={() => router.push("/novo")}
+          onPress={() => router.push("/ecopontos/novo")}
           accessibilityLabel="Reportar ecoponto"
         >
           <Ionicons name="add" size={28} color="#fff" />
@@ -77,7 +77,7 @@ export default function Ecopontos() {
           renderItem={({ item }) => (
             <EcopontoCard
               ecoponto={item}
-              onPress={() => router.push(`/ecoponto/${item.id}`)}
+              onPress={() => router.push(`/ecopontos/ecoponto/${item.id}`)}
             />
           )}
         />

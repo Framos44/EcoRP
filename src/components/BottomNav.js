@@ -3,10 +3,10 @@ import { usePathname, useRouter } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 const TABS = [
-  { href: "/", label: "Início", icon: "home-outline", iconActive: "home" },
-  { href: "/ecopontos", label: "Ecopontos", icon: "leaf-outline", iconActive: "leaf" },
-  { href: "/agendamentos", label: "Agendamentos", icon: "calendar-outline", iconActive: "calendar" },
-  { href: "/conta", label: "Conta", icon: "person-outline", iconActive: "person" },
+  { href: "/ecopontos", label: "Início", icon: "home-outline", iconActive: "home" },
+  { href: "/ecopontos/ecopontos", label: "Ecopontos", icon: "leaf-outline", iconActive: "leaf" },
+  { href: "/ecopontos/agendamentos", label: "Agendamentos", icon: "calendar-outline", iconActive: "calendar" },
+  { href: "/ecopontos/conta", label: "Conta", icon: "person-outline", iconActive: "person" },
 ];
 
 export default function BottomNav() {
@@ -21,7 +21,8 @@ export default function BottomNav() {
           <Pressable
             key={tab.href}
             style={styles.tab}
-            onPress={() => router.push(tab.href)}
+            // navigate volta para a aba se ela já estiver aberta, sem empilhar telas repetidas
+            onPress={() => !active && router.navigate(tab.href)}
           >
             <Ionicons
               name={active ? tab.iconActive : tab.icon}
